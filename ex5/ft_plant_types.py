@@ -7,7 +7,7 @@ class Flower(LivingPlant):
 		self.is_blooming = False
 
 	def show(self) -> None:
-		print(f"{self.name.capitalize()}: {self.height:.1f}cm, {self.age} days old")
+		super().show()
 		print(f"Color: {self.color}")
 	
 	def bloom(self) -> None:
@@ -29,7 +29,7 @@ class Tree(LivingPlant):
 		print(f"Tree {self.name.capitalize()} now produces a shade of {self.height:.1f}cm long and {self.trunk_diameter:.1f}cm wide.")
 
 	def show(self) -> None:
-		print(f"{self.name.capitalize()}: {self.height:.1f}cm, {self.age} days old")
+		super().show()
 		print(f"Trunk diameter: {self.trunk_diameter:.1f}")
 
 class Vegetable(LivingPlant):
@@ -39,15 +39,11 @@ class Vegetable(LivingPlant):
 		self.nutritional_value = nutritional_value
 
 	def grow(self) -> None:
-		self.height += self.growth_rate
-		self.height = round(self.height, 1)
+		super().grow()
 		self.nutritional_value += 1 
 
-	def	age_plant(self) -> None:
-		self.age += self.aging_factor
-
 	def show(self) -> None:
-		print(f"{self.name.capitalize()}: {self.height:.1f}cm, {self.age} days old")
+		super().show();
 		print(f"Harvest season: {self.harvest_season}", end=" ")
 		print(f"Nutritional value: {self.nutritional_value}")
 
@@ -72,7 +68,7 @@ def main() -> None:
 	tomato: Vegetable = Vegetable("Tomato", 5, 10, 0.8, "April")
 	tomato.show()
 	for i in range(20):
-		tomato.age_plant()
+		tomato.age()
 		tomato.grow()
 	print("[make tomato grow and age for 20 days]")
 	tomato.show()
